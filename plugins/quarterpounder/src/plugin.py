@@ -20,10 +20,10 @@ try:
     openatv_like = True
 except:
   pass
-# Quick fix for OpenVision 11.2(?)
+# Quick fix for OpenVision 11.2(?) and OpenATV >= 8.0
 try:
   from Components import SystemInfo
-  if "openvision" in SystemInfo.BoxInfo.getItem("distro").lower():
+  if SystemInfo.BoxInfo.getItem("distro").lower() in ["openvision", "openatv"]:
     openatv_like = True
 except:
   pass
